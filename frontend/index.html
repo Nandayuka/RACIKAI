@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>RACIKAI | CEO Control Center</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+ margin:0;
+ background:#080d18;
+ color:#edf2ff;
+ font-family:Arial,sans-serif;
+}
+
+header {
+ padding:22px;
+ border-bottom:1px solid #293851;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo {
+ font-size:26px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+
+.logo span { color:#d8b65d; }
+
+.small {
+ color:#91a0ba;
+ font-size:12px;
+ margin-top:5px;
+}
+
+main {
+ max-width:1050px;
+ margin:auto;
+ padding:22px 18px;
+}
+
+h1 { font-size:25px; }
+h2 { font-size:17px; }
+
+.muted {
+ color:#91a0ba;
+ font-size:13px;
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+
+.card {
+ background:#111b2c;
+ border:1px solid #293851;
+ border-radius:14px;
+ padding:17px;
+ margin-bottom:14px;
+}
+
+.metric {
+ font-size:25px;
+ font-weight:bold;
+ margin:12px 0;
+}
+
+.gold { color:#d8b65d; }
+.green { color:#55d69b; }
+
+.status {
+ background:#173d34;
+ color:#69e2ae;
+ padding:7px 11px;
+ border-radius:20px;
+ font-size:12px;
+}
+
+button {
+ background:#d8b65d;
+ color:#111827;
+ border:0;
+ padding:11px 14px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px 4px 5px 0;
+}
+
+.secondary {
+ background:#263650;
+ color:white;
+}
+
+input {
+ width:100%;
+ padding:12px;
+ background:#080d18;
+ border:1px solid #34445e;
+ border-radius:8px;
+ color:white;
+ margin:9px 0;
+}
+
+.item {
+ padding:12px 0;
+ border-bottom:1px solid #293851;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ font-size:13px;
+}
+
+footer {
+ text-align:center;
+ color:#77859c;
+ padding:25px;
+ font-size:12px;
+}
+
+@media(min-width:650px) {
+ .grid { grid-template-columns:repeat(3,1fr); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <div class="logo">RACI<span>KAI</span></div>
+  <div class="small">ARTIFICIAL INTELLIGENCE SYSTEM</div>
+ </div>
+ <div class="status">● CEO ONLINE</div>
+</header>
+
+<main>
+
+<h1>CEO Control Center</h1>
+<p class="muted">
+Selamat datang di pusat kendali RACIKAI.
+</p>
+
+<section class="grid">
+
+<div class="card">
+ <div class="muted">STATUS SISTEM</div>
+ <div class="metric green">ONLINE</div>
+ <div class="muted">Dashboard aktif</div>
+</div>
+
+<div class="card">
+ <div class="muted">AI CORE</div>
+ <div class="metric gold">READY</div>
+ <div class="muted">Menunggu integrasi AI</div>
+</div>
+
+<div class="card">
+ <div class="muted">AUTOMATION</div>
+ <div class="metric" id="autoStatus">OFF</div>
+ <button onclick="toggleAutomation()">Ubah Mode</button>
+</div>
+
+<div class="card">
+ <div class="muted">TOTAL TUGAS</div>
+ <div class="metric" id="taskCount">0</div>
+</div>
+
+<div class="card">
+ <div class="muted">PERSETUJUAN CEO</div>
+ <div class="metric gold" id="approvalCount">1</div>
+</div>
+
+<div class="card">
+ <div class="muted">KEAMANAN</div>
+ <div class="metric green">ACTIVE</div>
+</div>
+
+</section>
+
+<section class="card">
+<h2>⚙️ Pusat Kendali</h2>
+<p class="muted">Kontrol operasional RACIKAI.</p>
+
+<button onclick="alert('Dashboard RACIKAI aktif!')">
+Tes Sistem
+</button>
+
+<button class="secondary"
+onclick="alert('AI belum terhubung ke model eksternal.')">
+Status AI
+</button>
+</section>
+
+<section class="card">
+<h2>📋 Manajemen Tugas</h2>
+
+<input id="taskInput"
+placeholder="Masukkan tugas baru...">
+
+<button onclick="addTask()">Tambah Tugas</button>
+
+<div id="taskList"></div>
+</section>
+
+<section class="card">
+<h2>👑 Persetujuan CEO</h2>
+<p class="muted">Contoh simulasi persetujuan.</p>
+
+<div class="item" id="approvalItem">
+ <span>Tindakan uji coba sistem</span>
+ <button onclick="approveTask()">Setujui</button>
+</div>
+</section>
+
+<section class="card">
+<h2>🧠 AI Activity</h2>
+
+<div class="item">
+ <span>Dashboard</span>
+ <span class="green">AKTIF</span>
+</div>
+
+<div class="item">
+ <span>AI Core</span>
+ <span class="gold">BELUM TERHUBUNG</span>
+</div>
+
+<div class="item">
+ <span>Database</span>
+ <span class="gold">BELUM TERHUBUNG</span>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+RACIKAI © 2026 · CEO CONTROL CENTER
+</footer>
+
+<script>
+let automation = false;
+let tasks = 0;
+
+function toggleAutomation() {
+ automation = !automation;
+
+ document.getElementById("autoStatus")
+ .textContent = automation ? "ON" : "OFF";
+}
+
+function addTask() {
+ const input = document.getElementById("taskInput");
+ const value = input.value.trim();
+
+ if (!value) return;
+
+ const item = document.createElement("div");
+ item.className = "item";
+
+ const name = document.createElement("span");
+ name.textContent = value;
+
+ const done = document.createElement("button");
+ done.className = "secondary";
+ done.textContent = "Selesai";
+
+ done.onclick = function() {
+  item.remove();
+ };
+
+ item.append(name, done);
+
+ document.getElementById("taskList")
+ .appendChild(item);
+
+ tasks++;
+
+ document.getElementById("taskCount")
+ .textContent = tasks;
+
+ input.value = "";
+}
+
+function approveTask() {
+ document.getElementById("approvalItem")
+ .innerHTML = "<span>Uji coba disetujui CEO</span><span class='green'>SELESAI</span>";
+
+ document.getElementById("approvalCount")
+ .textContent = "0";
+}
+</script>
+
+</body>
+</html>
