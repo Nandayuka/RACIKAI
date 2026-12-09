@@ -195,11 +195,10 @@ Selamat datang di pusat kendali RACIKAI.
 Tes Sistem
 </button>
 
-<button class="secondary"
-onclick="alert('AI belum terhubung ke model eksternal.')">
-Status AI
+<button class="secondary" onclick="cekBackend()">
+  Hubungkan Backend RACIKAI
 </button>
-</section>
+
 
 <section class="card">
 <h2>📋 Manajemen Tugas</h2>
@@ -298,6 +297,22 @@ function approveTask() {
 
  document.getElementById("approvalCount")
  .textContent = "0";
+} async function cekBackend() {
+  try {
+    const response = await fetch(
+      "https://racikai-core.gedenanda77.workers.dev/health"
+    );
+
+    const data = await response.json();
+
+    if (data.success) {
+      alert("RACIKAI BACKEND AKTIF!");
+    } else {
+      alert("Backend belum siap.");
+    }
+  } catch (error) {
+    alert("Gagal menghubungkan backend RACIKAI.");
+  }
 }
 </script>
 
